@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-accent: #475569; /* Neutral Slate */
+  --color-accent-soft: rgba(71, 85, 105, 0.1);
+  --color-ink: #0A0A0A;
+  --color-paper: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-hardware: #151619; /* Dark matte hardware color */
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased overflow-x-hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-paper;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink rounded-full;
+  }
+}
+
+@utility brutal-border {
+  @apply border-2 border-ink shadow-[4px_4px_0px_0px_rgba(10,10,10,1)];
+}
+
+@utility brutal-border-sm {
+  @apply border border-ink shadow-[2px_2px_0px_0px_rgba(10,10,10,1)];
+}
+
+@utility brutal-btn {
+  @apply brutal-border bg-accent text-ink font-display uppercase tracking-wider px-6 py-3 
+         hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all 
+         active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility brutal-card {
+  @apply brutal-border bg-surface p-6 transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(10,10,10,1)];
+}
+
+@utility hardware-panel {
+  @apply bg-hardware text-paper border-2 border-ink shadow-[4px_4px_0px_0px_rgba(71,85,105,0.3)];
+}
+
+@utility hardware-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.2em] text-accent font-bold;
+}
+
+@utility hardware-value {
+  @apply font-mono text-sm tracking-tighter;
+}
+
+/* Grid Background */
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(10, 10, 10, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.05) 1px, transparent 1px);
+}
